@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salvanzuelo</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="mensaje-rotar" id="mensajeRotar">
+        <div class="contenido-rotar">
+            <span class="icono-rotar">📱</span>
+            <h2>¡Gira tu teléfono!</h2>
+            <p>
+                Para jugar a Salvanzuelo, coloca tu celular
+                en posición horizontal.
+            </p>
+            <span class="flecha-rotar">↻</span>
+        </div>
+    </div>
+    <div class="pagina">
+        <div class="juego">
+            <img class="fondo-rio" src="imagenes/fondo-rio.png">
+            <div class="barrasuperior">
+                <div class="panel-madera panel-puntuacion">
+                    <span class="reciclar">♻</span>
+                    <div>
+                        <p>Puntos</p>
+                        <p id="puntuacion">0</p>
+                    </div>
+                </div>
+                <div class="logo">
+                    <span>Salva<span>nzuelo</span></span>
+                    <p>¡Atrapa la basura y cuida el río!</p>
+                </div>
+                <div class="panel-madera panel-timer">
+                    <span class="reloj">◷</span>
+                    <div>
+                        <p>Tiempo</p>
+                        <p id="timer">20</p>
+                    </div>
+                </div>
+            </div>
+            <img class="pescador" src="imagenes/pescador.png" id="pescador">
+            <canvas id="canvasJuego" width="1600" height="900"></canvas>
+            <div class="mensaje" id="mensaje">
+                Haz clic para detener la caña
+            </div>
+        </div>
+    </div>
+    <script src="codigo.js"></script>
+</body>
+</html>
