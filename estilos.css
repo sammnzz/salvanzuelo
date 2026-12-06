@@ -1,9 +1,6 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
-
-/* =====================================
-   CONFIGURACIÓN GENERAL
-===================================== */
 
 * {
     box-sizing: border-box;
@@ -28,10 +25,6 @@ body {
     margin: 0 auto;
 }
 
-/* =====================================
-   ÁREA DEL JUEGO
-===================================== */
-
 .juego {
     position: relative;
     width: 100%;
@@ -55,10 +48,6 @@ body {
     pointer-events: none;
 }
 
-/* =====================================
-   BARRA SUPERIOR
-===================================== */
-
 .barrasuperior {
     position: absolute;
     z-index: 5;
@@ -71,10 +60,6 @@ body {
     gap: 12px;
     pointer-events: none;
 }
-
-/* =====================================
-   PANELES DE MADERA
-===================================== */
 
 .panel-madera {
     position: relative;
@@ -101,14 +86,10 @@ body {
     line-height: 1.05;
 }
 
-/* Textos de los paneles */
-
 .panel-puntuacion p,
 .panel-timer p {
     margin: 0;
 }
-
-/* Números */
 
 #puntuacion,
 #timer {
@@ -116,8 +97,6 @@ body {
     font-size: clamp(20px, 2.5vw, 32px);
     font-weight: 900;
 }
-
-/* Etiquetas */
 
 .panel-puntuacion p:first-child,
 .panel-timer p:first-child {
@@ -139,10 +118,6 @@ body {
     color: #80512f;
     text-shadow: none;
 }
-
-/* =====================================
-   TÍTULO
-===================================== */
 
 .logo {
     display: grid;
@@ -185,10 +160,6 @@ body {
     box-shadow: none;
 }
 
-/* =====================================
-   PESCADOR
-===================================== */
-
 .pescador {
     position: absolute;
     z-index: 2;
@@ -200,11 +171,8 @@ body {
     pointer-events: none;
     user-select: none;
 
-    /* Flotación suave */
     animation: flotarPescador 3.5s ease-in-out infinite;
 }
-
-/* ANIMACIÓN DEL PESCADOR */
 
 @keyframes flotarPescador {
     0%, 100% {
@@ -216,10 +184,6 @@ body {
     }
 }
 
-/* =====================================
-   CANVAS
-===================================== */
-
 #canvasJuego {
     position: absolute;
     inset: 0;
@@ -229,10 +193,6 @@ body {
     cursor: crosshair;
     touch-action: none;
 }
-
-/* =====================================
-   MENSAJE INFERIOR
-===================================== */
 
 .mensaje {
     position: absolute;
@@ -257,10 +217,6 @@ body {
     font-weight: 900;
     pointer-events: none;
 }
-
-/* =====================================
-   BOTONES
-===================================== */
 
 button {
     border: 3px solid #456b50;
@@ -287,76 +243,44 @@ button:active {
     transform: translateY(1px);
 }
 
-/* =====================================
-   TABLETS
-===================================== */
-
 @media (max-width: 900px) {
-
     body {
         padding: 10px;
     }
-
-    .pagina {
-        width: 100%;
-    }
-
-    .juego {
-        width: 100%;
-    }
 }
 
-/* =====================================
-   CELULARES
-===================================== */
-
 @media (max-width: 620px) {
-
-    body {
-        padding: 5px;
-        min-height: 100vh;
-    }
-
-    .pagina {
-        width: 100%;
-    }
-
-    .juego {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        border-width: 2px;
-        border-radius: 9px;
-    }
-
     .barrasuperior {
-        top: 2.5%;
-        left: 1.5%;
-        right: 1.5%;
-        gap: 4px;
+        top: 2.8%;
+        left: 2%;
+        right: 2%;
+        gap: 8px;
     }
 
     .panel-puntuacion,
     .panel-timer {
         min-width: 0;
-        padding: 4px 6px;
-        gap: 3px;
+        padding: clamp(4px, 1.2vw, 9px) clamp(7px, 1.5vw, 14px);
+        gap: clamp(4px, 1vw, 10px);
         border-width: 2px;
-        border-radius: 8px;
+        border-radius: 10px;
+        flex-shrink: 0;
     }
 
     #puntuacion,
     #timer {
-        font-size: clamp(14px, 3.5vw, 21px);
+        font-size: clamp(17px, 2.5vw, 28px);
     }
 
     .panel-puntuacion p:first-child,
     .panel-timer p:first-child {
-        font-size: clamp(7px, 1.8vw, 10px);
+        font-size: clamp(10px, 1.3vw, 15px);
+        letter-spacing: 0.7px;
     }
 
     .reciclar,
     .reloj {
-        font-size: clamp(18px, 4.5vw, 27px);
+        font-size: clamp(21px, 3vw, 36px);
     }
 
     .logo {
@@ -382,12 +306,6 @@ button:active {
         border-width: 2px;
     }
 
-    .pescador {
-        width: 35%;
-        left: 0;
-        top: 16%;
-    }
-
     .mensaje {
         bottom: 2%;
         max-width: 90%;
@@ -397,49 +315,26 @@ button:active {
         white-space: normal;
     }
 
-    .carta-resultado {
-        width: 85%;
-        max-width: 85%;
-        padding: 12px;
-        border-width: 3px;
-    }
-
-    .carta-resultado h1 {
-        font-size: clamp(19px, 5vw, 27px);
-    }
-
-    .carta-resultado p {
-        font-size: 12px;
-    }
-
     button {
         padding: 8px 12px;
         font-size: 13px;
     }
 }
 
-/* =====================================
-   AVISO PARA GIRAR EL CELULAR
-===================================== */
-
 .mensaje-rotar {
     display: none;
 }
 
 @media screen and (max-width: 620px) and (orientation: portrait) {
-
     .mensaje-rotar {
         position: fixed;
         inset: 0;
         z-index: 9999;
-
         display: flex;
         justify-content: center;
         align-items: center;
-
         background: linear-gradient(160deg, #174f60, #102f40);
         color: #fff0c9;
-
         text-align: center;
         padding: 25px;
     }
@@ -478,10 +373,6 @@ button:active {
         overflow: hidden;
     }
 }
-
-/* =====================================
-   RESUMEN FINAL DEL JUEGO
-===================================== */
 
 #overlay > div {
     background: #e4b77e;
