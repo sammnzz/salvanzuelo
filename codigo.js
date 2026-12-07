@@ -5,7 +5,6 @@ const elementoPuntos = document.getElementById("puntuacion");
 const elementoTiempo = document.getElementById("timer");
 const elementoMensaje = document.getElementById("mensaje");
 
-// Crear pantalla de resultados
 const pantallaResultados = document.createElement("div");
 pantallaResultados.id = "overlay";
 pantallaResultados.className = "hidden";
@@ -38,7 +37,7 @@ const tamanosBasura = [65, 55, 55, 75, 75, 80];
 let puntos, combo, contadorObjetos = 0;
 let tiempoRestante = 20;
 
-let estadoJuego = "swing";
+let estadoJuego = "balanceo";
 let angulo = Math.PI / 2;
 let longitudHilo = 200;
 
@@ -52,9 +51,7 @@ let textosPuntuacion = [];
 let pausadoPorOrientacion = false;
 
 
-const consultaOrientacion = window.matchMedia(
-    "(max-width: 620px) and (orientation: portrait)"
-);
+const consultaOrientacion = window.matchMedia("(max-width: 620px) and (orientation: portrait)");
 
 function actualizarOrientacion() {
     const debePausar = consultaOrientacion.matches;
@@ -67,21 +64,17 @@ function actualizarOrientacion() {
         identificadorAnimacion = null;
         tiempoAnterior = 0;
     } else {
-        if (estadoJuego !== "finished") {
+        if (estadoJuego !== "terminado") {
             tiempoAnterior = 0;
             if (identificadorAnimacion === null) {
-                identificadorAnimacion =
-                    requestAnimationFrame(animarJuego);
+                identificadorAnimacion = requestAnimationFrame(animarJuego);
             }
         }
     }
 }
 
 if (consultaOrientacion.addEventListener) {
-    consultaOrientacion.addEventListener(
-        "change",
-        actualizarOrientacion
-    );
+    consultaOrientacion.addEventListener("change", actualizarOrientacion);
 } else {
     consultaOrientacion.addListener(actualizarOrientacion);
 }
@@ -198,9 +191,7 @@ function dibujarAnzuelo(x, y) {
 }
 
 function dibujarTextosPuntuacion() {
-
     for (const texto of textosPuntuacion) {
-
         contexto.save();
 
         contexto.globalAlpha = texto.opacidad;
@@ -231,7 +222,7 @@ function obtenerPosicionAnzuelo() {
     const punta = obtenerPuntaCaña();
     let longitud = longitudHilo;
 
-    if (estadoJuego === "swing") {
+    if (estadoJuego === "balanceo") {
         longitud = 200;
     }
 
@@ -311,7 +302,7 @@ function dibujarEscena() {
         dibujarBasura(listaBasura[i]);
     }
 
-    if (estadoJuego === "swing") {
+    if (estadoJuego === "balanceo") {
         const movimiento = Math.sin(
             relojMovimiento * 0.0013
         ) * 1.2;
@@ -343,26 +334,24 @@ function dibujarEscena() {
 }
 
 function terminarPartida() {
-    estadoJuego = "finished";
+    estadoJuego = "terminado";
 
     tituloResultado.textContent = "¡Se acabó el tiempo!";
 
     const objetosRecolectados = contadorObjetos;
 
-    textoResultado.textContent =
-        `Conseguiste ${puntos} puntos y recolectaste ${objetosRecolectados} objetos.`;
+    textoResultado.textContent = `Conseguiste ${puntos} puntos y recolectaste ${objetosRecolectados} objetos.`;
 
     pantallaResultados.classList.remove("hidden");
 
     elementoMensaje.textContent = "";
 
     cancelAnimationFrame(identificadorAnimacion);
-
     identificadorAnimacion = null;
 }
 
 function actualizarJuego(tiempoTranscurrido) {
-    if (estadoJuego === "finished") {
+    if (estadoJuego === "terminado") {
         return;
     }
 
@@ -379,7 +368,7 @@ function actualizarJuego(tiempoTranscurrido) {
 
     elementoTiempo.textContent = Math.ceil(tiempoRestante);
 
-    if (estadoJuego === "swing") {
+    if (estadoJuego === "balanceo") {
         relojMovimiento += tiempoTranscurrido;
     }
 
@@ -387,7 +376,6 @@ function actualizarJuego(tiempoTranscurrido) {
         listaBasura[i].movimiento += tiempoTranscurrido * 0.0012;
     }
 
-    // Animar textos de puntuación
     for (let i = textosPuntuacion.length - 1; i >= 0; i--) {
         const texto = textosPuntuacion[i];
 
@@ -449,10 +437,8 @@ function actualizarJuego(tiempoTranscurrido) {
             textosPuntuacion.push({
                 x: posicionBasuraX,
                 y: posicionBasuraY,
-
                 combo: "¡COMBO x" + multiplicador + "!",
                 puntos: "+" + puntosGanados + " puntos",
-
                 tiempo: 0,
                 opacidad: 1
             });
@@ -462,15 +448,14 @@ function actualizarJuego(tiempoTranscurrido) {
             elementoTiempo.textContent = Math.ceil(tiempoRestante);
 
             const nuevaBasura = crearBasura();
-
             listaBasura.push(nuevaBasura);
 
-            estadoJuego = "return";
+            estadoJuego = "retorno";
 
             elementoMensaje.textContent = "¡Basura atrapada!";
 
         } else if (longitudHilo >= limiteHilo) {
-            estadoJuego = "return";
+            estadoJuego = "retorno";
 
             if (combo > 0) {
                 combo = 0;
@@ -483,18 +468,17 @@ function actualizarJuego(tiempoTranscurrido) {
     }
 
     /* REGRESAR HILO */
-    else if (estadoJuego === "return") {
+    else if (estadoJuego === "retorno") {
         longitudHilo -= tiempoTranscurrido * 0.62;
 
         if (longitudHilo <= 200) {
             longitudHilo = 200;
 
-            estadoJuego = "swing";
+            estadoJuego = "balanceo";
 
             basuraAtrapada = null;
 
-            elementoMensaje.textContent =
-                "Haz clic para detener la caña";
+            elementoMensaje.textContent = "Haz clic para detener la caña";
         }
     }
 }
@@ -520,7 +504,7 @@ function animarJuego(marcaTiempo) {
     actualizarJuego(tiempoTranscurrido);
     dibujarEscena();
 
-    if (estadoJuego !== "finished" && !pausadoPorOrientacion) {
+    if (estadoJuego !== "terminado" && !pausadoPorOrientacion) {
         identificadorAnimacion = requestAnimationFrame(animarJuego);
     } else {
         identificadorAnimacion = null;
@@ -528,7 +512,7 @@ function animarJuego(marcaTiempo) {
 }
 
 function lanzarAnzuelo() {
-    if (estadoJuego !== "swing" || pausadoPorOrientacion) {
+    if (estadoJuego !== "balanceo" || pausadoPorOrientacion) {
         return;
     }
 
@@ -557,7 +541,7 @@ function iniciarJuego() {
     textosPuntuacion = [];
     tiempoRestante = 20;
 
-    estadoJuego = "swing";
+    estadoJuego = "balanceo";
 
     angulo = Math.PI / 2;
     longitudHilo = 200;
@@ -570,8 +554,7 @@ function iniciarJuego() {
     elementoPuntos.textContent = puntos;
     elementoTiempo.textContent = tiempoRestante;
 
-    elementoMensaje.textContent =
-        "Haz clic para detener la caña";
+    elementoMensaje.textContent = "Haz clic para detener la caña";
 
     pantallaResultados.classList.add("hidden");
 
