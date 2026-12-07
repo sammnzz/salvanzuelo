@@ -374,11 +374,29 @@ button:active {
     }
 }
 
+/* PANTALLA DE RESULTADOS */
+
+#overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+#overlay.hidden {
+    display: none;
+}
+
 #overlay > div {
     background: #e4b77e;
     border: 3px solid #80512f;
     border-radius: 13px;
-    box-shadow: none;
     color: #56391f;
     padding: 25px;
     text-align: center;
