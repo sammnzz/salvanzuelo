@@ -10,49 +10,17 @@ const pantallaResultados = document.createElement("div");
 pantallaResultados.id = "overlay";
 pantallaResultados.className = "hidden";
 
-pantallaResultados.style.cssText = `
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.65);
-    font-family: Arial, sans-serif;
-`;
-
 const contenidoResultados = document.createElement("div");
-
-contenidoResultados.style.cssText = `
-    width: min(90%, 420px);
-    box-sizing: border-box;
-`;
-
 const tituloResultado = document.createElement("h2");
 const textoResultado = document.createElement("p");
 const botonReiniciar = document.createElement("button");
 botonReiniciar.textContent = "Volver a jugar";
 
-botonReiniciar.style.cssText = `
-    border: 0;
-    border-radius: 10px;
-    padding: 12px 22px;
-    cursor: pointer;
-    font-size: 16px;
-`;
-
-contenidoResultados.append(
-    tituloResultado,
-    textoResultado,
-    botonReiniciar
-);
-
+contenidoResultados.appendChild(tituloResultado);
+contenidoResultados.appendChild(textoResultado);
+contenidoResultados.appendChild(botonReiniciar);
 pantallaResultados.appendChild(contenidoResultados);
 document.body.appendChild(pantallaResultados);
-
-const estiloResultados = document.createElement("style");
-estiloResultados.textContent = ".hidden { display: none !important; }";
-document.head.appendChild(estiloResultados);
 
 const anchoCanvas = canvas.width;
 const altoCanvas = canvas.height;
@@ -608,7 +576,6 @@ function iniciarJuego() {
     pantallaResultados.classList.add("hidden");
 
     crearBasuraInicial();
-
     actualizarOrientacion();
 
     if (!pausadoPorOrientacion) {
